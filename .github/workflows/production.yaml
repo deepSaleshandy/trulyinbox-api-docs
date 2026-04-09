@@ -1,0 +1,38 @@
+name: Production Deployment
+on:
+  workflow_dispatch:
+    inputs:
+      AUTOMATIC_ROLLOUT:
+        description: Force new Deployment?
+        type: boolean
+      SKIP_BUILD_AND_PACKAGE:
+        description: Skip Build and Package?
+        type: boolean
+
+jobs:
+  package_to_leo:
+    if: ${{ github.event.inputs.SKIP_BUILD_AND_PACKAGE == 'false' }}
+    uses: saleshandy/devops/.github/workflows/package.yaml@main
+    secrets: inherit
+    with:
+      SERVICE_NAME: ti-api-docs
+      ENVIRONMENT: leo
+
+  rollout_deployment:
+    if: ${{ github.event.inputs.AUTOMATIC_ROLLOUT == 'true' }}
+    needs: package_to_leo
+    uses: saleshandy/devops/.github/workflows/rollout-deployment.yaml@main
+    secrets: inherit
+    with:
+      SERVICE_NAME: ti-api-docs
+      ENVIRONMENT: leo
+      INFRASTRUCTURE: EKS
+
+  skip_build_and_deployment:
+    if: ${{ github.event.inputs.SKIP_BUILD_AND_PACKAGE == 'true' }}
+    uses: saleshandy/devops/.github/workflows/rollout-deployment.yaml@main
+    secrets: inherit
+    with:
+      SERVICE_NAME: ti-api-docs
+      ENVIRONMENT: leo
+      INFRASTRUCTURE: EKS

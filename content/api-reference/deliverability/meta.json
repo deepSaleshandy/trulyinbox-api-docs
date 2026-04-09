@@ -1,0 +1,4 @@
+{
+  "title": "Deliverability",
+  "pages": ["setup-score", "refresh-score", "dns-health"]
+}

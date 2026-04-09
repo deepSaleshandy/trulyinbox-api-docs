@@ -1,0 +1,22 @@
+name: Staging Deployment
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  package_to_pyxis:
+    uses: saleshandy/devops/.github/workflows/package.yaml@main
+    secrets: inherit
+    with:
+      SERVICE_NAME: ti-api-docs
+      ENVIRONMENT: pyxis
+
+  rollout_deployment:
+    needs: package_to_pyxis
+    uses: saleshandy/devops/.github/workflows/rollout-deployment.yaml@main
+    secrets: inherit
+    with:
+      SERVICE_NAME: ti-api-docs
+      ENVIRONMENT: pyxis
+      INFRASTRUCTURE: EKS

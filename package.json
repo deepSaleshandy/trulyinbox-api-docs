@@ -1,0 +1,38 @@
+{
+  "name": "trulyinbox-api-docs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "patch-package && node scripts/build-source-config.mjs && fumadocs-mdx",
+    "sync-spec": "node scripts/sync-spec.mjs",
+    "generate": "node scripts/generate-api-docs.mjs",
+    "sync": "npm run sync-spec && npm run generate"
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "@scalar/api-client-react": "^1.4.0",
+    "fumadocs-core": "^14.7.0",
+    "fumadocs-mdx": "^11.10.0",
+    "fumadocs-openapi": "5.1.0",
+    "fumadocs-ui": "^14.7.0",
+    "lucide-react": "^0.447.0",
+    "next": "^15.3.0",
+    "openapi-types": "^12.1.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "cli-color": "^2.0.4",
+    "patch-package": "^8.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.0"
+  }
+}

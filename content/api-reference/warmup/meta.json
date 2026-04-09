@@ -1,0 +1,4 @@
+{
+  "title": "Warmup",
+  "pages": ["get-settings", "update-settings", "start", "stop", "bulk-action", "history"]
+}

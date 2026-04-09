@@ -1,0 +1,453 @@
+@import 'fumadocs-ui/style.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide all sidebar collapse triggers (three dots button) */
+[data-sidebar-collapse-trigger] {
+  display: none !important;
+}
+
+/* Hide any remaining collapse buttons in sidebar footer */
+aside[id="nd-sidebar"] button[class*="order-first"] + button,
+aside[id="nd-sidebar"] .flex.flex-row.items-center > button:last-child {
+  display: none !important;
+}
+
+:root {
+  /* TrulyInbox orange accent */
+  --color-fd-primary: 25 98% 60%;
+  --color-fd-primary-foreground: 0 0% 100%;
+  --color-fd-ring: 25 98% 60%;
+
+  /* Light mode: solid white background */
+  --color-background: 0 0% 100%;
+  --color-foreground: 0 0% 0%;
+}
+
+.dark {
+  /* TrulyInbox orange accent */
+  --color-fd-primary: 23 96% 54%;
+  --color-fd-primary-foreground: 0 0% 0%;
+  --color-fd-ring: 23 96% 54%;
+
+  /* Dark mode: solid black background */
+  --color-background: 0 0% 0%;
+  --color-foreground: 0 0% 100%;
+}
+
+/* Solid backgrounds - no gradients */
+body {
+  background-color: #ffffff; /* Pure white for light mode */
+}
+
+.dark body {
+  background-color: #000000; /* Pure black for dark mode */
+}
+
+/* ============================================
+   MINIMAL UTILITY CLASSES
+   ============================================ */
+
+/* Removed glassmorphism - using solid colors instead */
+
+/* ============================================
+   FUMADOCS UI SOLID COLOR OVERRIDES
+   ============================================ */
+
+/* Sidebar - solid backgrounds */
+aside#nd-sidebar,
+[data-sidebar] {
+  background: #ffffff !important;
+  border-right: 1px solid #e5e5e5 !important;
+}
+
+.dark aside#nd-sidebar,
+.dark [data-sidebar] {
+  background: #000000 !important;
+  border-right-color: #1a1a1a !important;
+}
+
+/* Remove borders from sidebar structural elements only (not badges or custom components) */
+aside#nd-sidebar > div,
+aside#nd-sidebar > nav,
+[data-sidebar] > div:not([class*="flex"]):not([class*="border"]),
+[data-sidebar] > nav {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Override Tailwind divide-y utility in sidebar */
+aside#nd-sidebar .divide-y > :not([hidden]) ~ :not([hidden]),
+[data-sidebar] .divide-y > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-y-reverse: 0;
+  border-width: 0 !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+}
+
+/* Remove Fumadocs separator borders */
+aside#nd-sidebar [data-separator],
+[data-sidebar] [data-separator],
+aside#nd-sidebar hr,
+[data-sidebar] hr {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  height: 0 !important;
+  margin: 0.5rem 0 !important;
+  opacity: 0 !important;
+}
+
+/* Sidebar links - minimal styling */
+aside#nd-sidebar a,
+[data-sidebar] a,
+aside#nd-sidebar button,
+[data-sidebar] button,
+[data-sidebar] [role="button"] {
+  transition: background-color 0.15s ease;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin: 0.125rem 0;
+  background: transparent !important;
+}
+
+/* Send Request button — fix text color for light mode visibility */
+[data-send-btn] {
+  color: #000000 !important;
+}
+
+.dark [data-send-btn] {
+  color: #ffffff !important;
+}
+
+/* Hover state - subtle gray */
+aside#nd-sidebar a:hover,
+[data-sidebar] a:hover,
+aside#nd-sidebar button:hover,
+[data-sidebar] button:hover,
+[data-sidebar] [role="button"]:hover {
+  background: #f5f5f5 !important;
+}
+
+.dark aside#nd-sidebar a:hover,
+.dark [data-sidebar] a:hover,
+.dark aside#nd-sidebar button:hover,
+.dark [data-sidebar] button:hover,
+.dark [data-sidebar] [role="button"]:hover {
+  background: #1a1a1a !important;
+}
+
+/* Active state - TrulyInbox orange accent */
+aside#nd-sidebar a[data-active="true"],
+[data-sidebar] a[data-active="true"],
+aside#nd-sidebar button[data-active="true"],
+[data-sidebar] button[data-active="true"],
+[data-sidebar] [role="button"][data-active="true"] {
+  background: #fff4ee !important;
+  color: #fb6414 !important;
+}
+
+.dark aside#nd-sidebar a[data-active="true"],
+.dark [data-sidebar] a[data-active="true"],
+.dark aside#nd-sidebar button[data-active="true"],
+.dark [data-sidebar] button[data-active="true"],
+.dark [data-sidebar] [role="button"][data-active="true"] {
+  background: #1a0f00 !important;
+  color: #fd853a !important;
+}
+
+/* Main content container - let gradient show through */
+[data-docs-container] {
+  background: transparent;
+}
+
+/* Code blocks and inline code - solid backgrounds */
+.prose pre,
+.prose code:not(pre code) {
+  background: #f5f5f5 !important;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+}
+
+.dark .prose pre,
+.dark .prose code:not(pre code) {
+  background: #0a0a0a !important;
+  border-color: #1a1a1a;
+}
+
+/* Cards and note blocks - solid backgrounds */
+/* Exclude <a data-card> — fumadocs Heading component wraps anchor links with data-card for section links */
+[data-card]:not(a),
+.card,
+[role="note"],
+[role="warning"],
+[role="tip"] {
+  background: #fafafa !important;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.dark [data-card]:not(a),
+.dark .card,
+.dark [role="note"],
+.dark [role="warning"],
+.dark [role="tip"] {
+  background: #0a0a0a !important;
+  border-color: #1a1a1a;
+}
+
+/* Heading anchor links — no card styling, no underline */
+a[data-card] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+/* Table of Contents - solid background */
+[data-toc] {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.dark [data-toc] {
+  background: #0a0a0a;
+  border-color: #1a1a1a;
+}
+
+/* Navigation and Header - solid backgrounds */
+nav[data-docs-nav],
+header[data-docs-header] {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.dark nav[data-docs-nav],
+.dark header[data-docs-header] {
+  background: #000000;
+  border-bottom-color: #1a1a1a;
+}
+
+/* Tables - solid backgrounds */
+table,
+.table {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dark table,
+.dark .table {
+  background: #000000;
+  border-color: #1a1a1a;
+}
+
+table thead,
+.table thead {
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.dark table thead,
+.dark .table thead {
+  background: #0a0a0a;
+  border-bottom-color: #1a1a1a;
+}
+
+table tr:hover,
+.table tr:hover {
+  background: #fafafa;
+  transition: background 0.15s ease;
+}
+
+.dark table tr:hover,
+.dark .table tr:hover {
+  background: #0a0a0a;
+}
+
+/* ============================================
+   FORMS & INTERACTIVE ELEMENTS
+   ============================================ */
+
+/* Search and Input Fields - solid backgrounds */
+[data-search] input,
+input[type="search"],
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.dark [data-search] input,
+.dark input[type="search"],
+.dark input[type="text"],
+.dark input[type="email"],
+.dark textarea,
+.dark select {
+  background: #000000;
+  border-color: #262626;
+}
+
+[data-search] input:focus,
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #fb6414;
+  outline: none;
+}
+
+.dark [data-search] input:focus,
+.dark input[type="search"]:focus,
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #fd853a;
+}
+
+/* Buttons - minimal styling */
+button,
+.button {
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+button:not(.plain):not(.ghost),
+.button:not(.plain):not(.ghost) {
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+}
+
+.dark button:not(.plain):not(.ghost),
+.dark .button:not(.plain):not(.ghost) {
+  background: #0a0a0a;
+  border-color: #1a1a1a;
+}
+
+button:hover:not(:disabled),
+.button:hover:not(:disabled) {
+  background: #e5e5e5;
+}
+
+.dark button:hover:not(:disabled),
+.dark .button:hover:not(:disabled) {
+  background: #1a1a1a;
+}
+
+/* ============================================
+   MINIMAL INTERACTIONS
+   ============================================ */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Link hover - minimal effect */
+a {
+  transition: color 0.15s ease;
+}
+
+/* ============================================
+   OVERRIDE FUMADOCS BACKGROUND CLASSES
+   ============================================ */
+
+/* Override all Fumadocs backgrounds with solid colors */
+.bg-fd-card,
+.bg-fd-muted,
+.bg-fd-secondary,
+.bg-fd-popover,
+.bg-fd-accent {
+  background: #fafafa !important;
+  border-color: #e5e5e5 !important;
+}
+
+.dark .bg-fd-card,
+.dark .bg-fd-muted,
+.dark .bg-fd-secondary,
+.dark .bg-fd-popover,
+.dark .bg-fd-accent {
+  background: #0a0a0a !important;
+  border-color: #1a1a1a !important;
+}
+
+/* Solid background colors */
+.bg-fd-background {
+  background: #ffffff !important;
+}
+
+.dark .bg-fd-background {
+  background: #000000 !important;
+}
+
+/* Keep structural elements clean and remove borders from list items */
+[data-sidebar] li,
+[data-sidebar] ul,
+[data-sidebar] [data-folder],
+aside#nd-sidebar li,
+aside#nd-sidebar ul,
+aside#nd-sidebar [data-folder] {
+  background: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Remove borders from all sidebar navigation links and items */
+[data-sidebar] a,
+[data-sidebar] nav,
+[data-sidebar] nav > *,
+[data-sidebar] nav a,
+[data-sidebar] div,
+[data-sidebar] section,
+aside#nd-sidebar a,
+aside#nd-sidebar nav,
+aside#nd-sidebar nav > *,
+aside#nd-sidebar nav a,
+aside#nd-sidebar div,
+aside#nd-sidebar section {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Remove borders from all nested sidebar elements */
+[data-sidebar] *:not([data-method-badge]):not([class*="border-b"]):not([class*="border-fd-border"]),
+aside#nd-sidebar *:not([data-method-badge]):not([class*="border-b"]):not([class*="border-fd-border"]) {
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Allow borders on method badges and custom components */
+[data-method-badge],
+[data-sidebar] .border-b,
+[data-sidebar] .border-fd-border {
+  border: revert !important;
+}
+
+/* Folder headers don't need special border removal */
+
+/* Removed - was breaking badges */
+
+/* Removed - was breaking badges */
+
+/* Remove this aggressive rule - it breaks method badges and custom components */

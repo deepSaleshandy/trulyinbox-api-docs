@@ -1,0 +1,78 @@
+diff --git a/node_modules/fumadocs-openapi/dist/server/index.js b/node_modules/fumadocs-openapi/dist/server/index.js
+index 94bf384..6682b0b 100644
+--- a/node_modules/fumadocs-openapi/dist/server/index.js
++++ b/node_modules/fumadocs-openapi/dist/server/index.js
+@@ -77,7 +77,7 @@ function generateSample(path, method, { baseUrl, document }) {
+         for (const security of getSecurities(requirements[0], document)){
+             const prefix = getSecurityPrefix(security);
+             params.push({
+-                name: 'Authorization',
++                name: security.name || 'Authorization',
+                 schema: {
+                     type: 'string'
+                 },
+@@ -288,9 +288,11 @@ function getAuthorizationField(method, ctx) {
+     const singular = security.find((requirements)=>Object.keys(requirements).length === 1);
+     if (!singular) return;
+     const scheme = getSecurities(singular, ctx.document)[0];
++    const isApiKeyHeader = scheme.type === 'apiKey' && scheme.in === 'header';
+     return {
+         type: 'string',
+-        name: 'Authorization',
++        name: isApiKeyHeader ? scheme.name : 'Authorization',
++        headerName: isApiKeyHeader ? scheme.name : 'Authorization',
+         defaultValue: scheme.type === 'oauth2' || scheme.type === 'http' && scheme.scheme === 'bearer' ? 'Bearer' : 'Basic',
+         isRequired: security.every((requirements)=>Object.keys(requirements).length > 0),
+         description: 'The Authorization access token'
+diff --git a/node_modules/fumadocs-openapi/dist/ui/client-client-34yX5eij.js b/node_modules/fumadocs-openapi/dist/ui/client-client-34yX5eij.js
+index 1bb600e..f36b062 100644
+--- a/node_modules/fumadocs-openapi/dist/ui/client-client-34yX5eij.js
++++ b/node_modules/fumadocs-openapi/dist/ui/client-client-34yX5eij.js
+@@ -32,7 +32,7 @@ function ApiProvider({ defaultBaseUrl, children }) {
+     const [highlighter, setHighlighter] = useState(null);
+     const [baseUrl, setBaseUrl] = useState(defaultBaseUrl);
+     useEffect(()=>{
+-        setBaseUrl((prev)=>localStorage.getItem('apiBaseUrl') ?? prev);
++        setBaseUrl((prev)=>defaultBaseUrl ?? localStorage.getItem('apiBaseUrl') ?? prev);
+         if (highlighterInstance) {
+             setHighlighter(highlighterInstance);
+         } else {
+diff --git a/node_modules/fumadocs-openapi/dist/ui/playground-client-itvkUjgt.js b/node_modules/fumadocs-openapi/dist/ui/playground-client-itvkUjgt.js
+index 16e1f98..5934369 100644
+--- a/node_modules/fumadocs-openapi/dist/ui/playground-client-itvkUjgt.js
++++ b/node_modules/fumadocs-openapi/dist/ui/playground-client-itvkUjgt.js
+@@ -843,6 +843,7 @@ function APIPlayground({ route, method = 'GET', bodyType, authorization, path =
+     const { baseUrl } = useApiContext();
+     const dynamicRef = useRef(new Map());
+     const [input, setInput] = useState();
++    const [nonce, setNonce] = useState(0);
+     const form = useForm({
+         defaultValues: {
+             authorization: authorization?.defaultValue,
+@@ -857,7 +858,8 @@ function APIPlayground({ route, method = 'GET', bodyType, authorization, path =
+         route,
+         method,
+         input,
+-        bodyType
++        bodyType,
++        nonce
+     ] : null, async ()=>{
+         if (!input) return;
+         const url = new URL(`${baseUrl ?? window.location.origin}${createPathnameFromInput(route, input.path)}`);
+@@ -869,7 +871,7 @@ function APIPlayground({ route, method = 'GET', bodyType, authorization, path =
+             'Content-Type': 'application/json'
+         });
+         if (input.authorization) {
+-            headers.append('Authorization', input.authorization);
++            headers.append(authorization?.headerName ?? 'Authorization', input.authorization);
+         }
+         Object.keys(input.header).forEach((key)=>{
+             const paramValue = input.header[key];
+@@ -890,6 +892,7 @@ function APIPlayground({ route, method = 'GET', bodyType, authorization, path =
+         shouldRetryOnError: false
+     });
+     const onSubmit = form.handleSubmit((value)=>{
++        setNonce((n)=>n + 1);
+         setInput(value);
+     });
+     function renderCustomField(fieldName, info, field, key) {

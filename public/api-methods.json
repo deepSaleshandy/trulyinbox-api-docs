@@ -1,0 +1,21 @@
+{
+  "/deliverability/refresh-score": "POST",
+  "/deliverability/setup-score": "GET",
+  "/deliverability/dns-health": "GET",
+  "/reports/dashboard": "GET",
+  "/reports/single": "POST",
+  "/reports/bulk": "POST",
+  "/reports/export": "POST",
+  "/system/health": "GET",
+  "/system/rate-limit": "GET",
+  "/warmup/history": "GET",
+  "/warmup/stop": "POST",
+  "/warmup/get-settings": "GET",
+  "/warmup/start": "POST",
+  "/warmup/update-settings": "PATCH",
+  "/warmup/bulk-action": "POST",
+  "/email-accounts/bulk-status": "POST",
+  "/email-accounts/status": "GET",
+  "/email-accounts/tokens": "GET",
+  "/email-accounts/list": "GET"
+}

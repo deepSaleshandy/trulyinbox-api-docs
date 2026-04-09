@@ -1,0 +1,12 @@
+{
+  "title": "API Reference",
+  "pages": [
+    "introduction",
+    "--- REST APIs ---",
+    "system",
+    "email-accounts",
+    "warmup",
+    "deliverability",
+    "reports"
+  ]
+}

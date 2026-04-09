@@ -1,0 +1,497 @@
+/* Hide fumadocs-openapi's built-in sticky method+path header — we render our own */
+[data-api-content] .sticky.mb-4.border.bg-fd-card {
+  display: none !important;
+}
+
+/* Ensure sidebar links can contain badges on the right */
+[data-sidebar] a[href*="/api-reference/"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Method badge styles - unified width, centered text, light border, semi-transparent background */
+[data-method-badge] {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 45px;
+  padding: 2px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 3px;
+  border: 1px solid;
+  line-height: 1.5;
+}
+
+/* GET - Blue */
+[data-method-badge="GET"] {
+  color: rgb(37, 99, 235);
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.dark [data-method-badge="GET"] {
+  color: rgb(96, 165, 250);
+  background: rgba(96, 165, 250, 0.08);
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+/* POST - Green */
+[data-method-badge="POST"] {
+  color: rgb(34, 197, 94);
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.dark [data-method-badge="POST"] {
+  color: rgb(74, 222, 128);
+  background: rgba(74, 222, 128, 0.08);
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+/* PUT - Yellow */
+[data-method-badge="PUT"] {
+  color: rgb(234, 179, 8);
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.2);
+}
+
+.dark [data-method-badge="PUT"] {
+  color: rgb(250, 204, 21);
+  background: rgba(250, 204, 21, 0.08);
+  border-color: rgba(250, 204, 21, 0.2);
+}
+
+/* PATCH - Orange */
+[data-method-badge="PATCH"] {
+  color: rgb(249, 115, 22);
+  background: rgba(249, 115, 22, 0.08);
+  border-color: rgba(249, 115, 22, 0.2);
+}
+
+.dark [data-method-badge="PATCH"] {
+  color: rgb(251, 146, 60);
+  background: rgba(251, 146, 60, 0.08);
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+/* DELETE - Red */
+[data-method-badge="DELETE"] {
+  color: rgb(239, 68, 68);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.dark [data-method-badge="DELETE"] {
+  color: rgb(248, 113, 113);
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+/* ============================================
+   API PAGE CONTENT OVERRIDES
+   ============================================ */
+
+/* --- Method badge color correction (REST convention) ---
+   fumadocs-openapi uses: GET=green, POST=blue — swap to GET=blue, POST=green.
+   Use [class~="border-green-400\/50"] word-match to avoid over-matching. */
+
+/* POST → green (fumadocs renders POST with blue-400 classes) */
+[data-api-content] span[class*="border-blue-400\/50"] {
+  border-color: rgba(74, 222, 128, 0.5) !important;
+  background-color: rgba(74, 222, 128, 0.2) !important;
+  color: rgb(22, 163, 74) !important;
+}
+.dark [data-api-content] span[class*="border-blue-400\/50"] {
+  color: rgb(74, 222, 128) !important;
+}
+
+/* GET → blue (fumadocs renders GET with green-400 classes) */
+[data-api-content] span[class*="border-green-400\/50"] {
+  border-color: rgba(96, 165, 250, 0.5) !important;
+  background-color: rgba(96, 165, 250, 0.2) !important;
+  color: rgb(37, 99, 235) !important;
+}
+.dark [data-api-content] span[class*="border-green-400\/50"] {
+  color: rgb(96, 165, 250) !important;
+}
+
+/* --- Section titles — all known API section headings --- */
+[data-api-content] h2#authorization,
+[data-api-content] h2#request-body,
+[data-api-content] h2#responses,
+[data-api-content] h2#parameters,
+[data-api-content] h2#path-parameters,
+[data-api-content] h2#query-parameters,
+[data-api-content] h2#header-parameters,
+[data-api-content] h2#cookie-parameters,
+[data-api-content] h3#authorization,
+[data-api-content] h3#request-body,
+[data-api-content] h3#responses,
+[data-api-content] h3#parameters {
+  display: block !important;
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #737373 !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  padding-bottom: 0.625rem !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 1rem !important;
+  gap: 0 !important;
+}
+
+/* First section heading needs no top margin — sits right under the TryItOut bar */
+[data-api-content] h2:first-of-type,
+[data-api-content] h3:first-of-type {
+  margin-top: 0 !important;
+}
+
+/* Operation description (rendered by fumadocs when hasHead=true) — style as prose */
+[data-api-content] [class*="markdown"] p {
+  line-height: 1.6 !important;
+  color: #525252 !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* First paragraph should have top spacing from the TryItOutTrigger */
+[data-api-content] [class*="markdown"] p:first-child {
+  margin-top: 0.75rem !important;
+}
+
+[data-api-content] [class*="markdown"] p:last-child {
+  margin-bottom: 1.5rem !important;
+}
+
+.dark [data-api-content] [class*="markdown"] p {
+  color: #a3a3a3 !important;
+}
+
+/* Style description content: code blocks, strong tags, etc. */
+[data-api-content] [class*="markdown"] code {
+  background: #f5f5f5 !important;
+  padding: 2px 6px !important;
+  border-radius: 3px !important;
+  font-size: 0.875em !important;
+  color: #171717 !important;
+  border: 1px solid #e5e5e5 !important;
+}
+
+.dark [data-api-content] [class*="markdown"] code {
+  background: #1a1a1a !important;
+  color: #e5e5e5 !important;
+  border-color: #262626 !important;
+}
+
+[data-api-content] [class*="markdown"] strong {
+  font-weight: 600 !important;
+  color: #171717 !important;
+}
+
+.dark [data-api-content] [class*="markdown"] strong {
+  color: #e5e5e5 !important;
+}
+
+.dark [data-api-content] h2#authorization,
+.dark [data-api-content] h2#request-body,
+.dark [data-api-content] h2#responses,
+.dark [data-api-content] h2#parameters,
+.dark [data-api-content] h2#path-parameters,
+.dark [data-api-content] h2#query-parameters,
+.dark [data-api-content] h2#header-parameters,
+.dark [data-api-content] h2#cookie-parameters,
+.dark [data-api-content] h3#authorization,
+.dark [data-api-content] h3#request-body,
+.dark [data-api-content] h3#responses,
+.dark [data-api-content] h3#parameters {
+  color: #737373 !important;
+  border-bottom-color: #262626 !important;
+}
+
+/* Hide link icon on ALL h2/h3 headings inside API content */
+[data-api-content] h2 svg,
+[data-api-content] h3 svg {
+  display: none !important;
+}
+
+/* Remove underline/link decoration from ALL h2/h3 anchors inside API content */
+[data-api-content] h2 > a,
+[data-api-content] h3 > a {
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* --- Flatten property/auth documentation cards (Property component).
+   Exact class: "mb-4 flex flex-col rounded-lg border bg-fd-card p-3 prose-no-margin"
+   Use [class~="prose-no-margin"] (word match) + [class~="mb-4"] to be precise. --- */
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  border-radius: 0 !important;
+  padding-top: 0.875rem !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: 0.875rem !important;
+  margin-bottom: 0 !important;
+}
+
+.dark [data-api-content] [class~="prose-no-margin"][class~="mb-4"] {
+  border-bottom-color: #262626 !important;
+}
+
+/* Property h4 label row — inline, compact */
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.375rem !important;
+  flex-wrap: wrap !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Property field name (first code in h4) */
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 > code:first-child {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--fd-foreground, #000) !important;
+}
+
+/* Location badge (e.g. "header") — subtle pill */
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 > span[class*="font-mono"],
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 > code[class*="font-mono"] {
+  font-size: 0.6875rem !important;
+  background: #f0f0f0 !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  color: #525252 !important;
+  border: 1px solid #e5e5e5 !important;
+  font-family: monospace !important;
+}
+
+.dark [data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 > span[class*="font-mono"],
+.dark [data-api-content] [class~="prose-no-margin"][class~="mb-4"] h4 > code[class*="font-mono"] {
+  background: #1a1a1a !important;
+  color: #a3a3a3 !important;
+  border-color: #262626 !important;
+}
+
+/* "In: header" / "In: query" location row — tighten vertical rhythm */
+[data-api-content] [class~="prose-no-margin"][class~="mb-4"] p {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0 !important;
+  font-size: 0.8125rem !important;
+  color: #737373 !important;
+  line-height: 1.4 !important;
+}
+
+.dark [data-api-content] [class~="prose-no-margin"][class~="mb-4"] p {
+  color: #a3a3a3 !important;
+}
+
+/* application/json badge row — tighten gap above first property */
+[data-api-content] [class~="not-prose"] > [class~="mb-4"]:first-child {
+  margin-top: 0.5rem !important;
+}
+
+/* --- Remove nested object/array field boxes — indent instead.
+   Object container: class includes "bg-fd-accent/20"
+   Array container: class includes "bg-fd-background p-3" --- */
+[data-api-content] [class*="bg-fd-accent\/20"][class~="rounded-lg"] {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid #e5e5e5 !important;
+  border-radius: 0 !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  padding-left: 1rem !important;
+  padding-right: 0 !important;
+}
+
+.dark [data-api-content] [class*="bg-fd-accent\/20"][class~="rounded-lg"] {
+  border-left-color: #262626 !important;
+}
+
+/* --- Response status tabs - color coded by HTTP status range --- */
+[data-api-content] [role="tab"][data-value^="2"] { color: rgb(22, 163, 74) !important; }
+[data-api-content] [role="tab"][data-value^="3"] { color: rgb(37, 99, 235) !important; }
+[data-api-content] [role="tab"][data-value^="4"] { color: rgb(180, 83, 9) !important; }
+[data-api-content] [role="tab"][data-value^="5"] { color: rgb(185, 28, 28) !important; }
+
+[data-api-content] [role="tab"][data-value^="2"][data-state="active"] {
+  color: rgb(22, 163, 74) !important;
+  background: rgba(22, 163, 74, 0.08) !important;
+}
+[data-api-content] [role="tab"][data-value^="4"][data-state="active"] {
+  color: rgb(180, 83, 9) !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+[data-api-content] [role="tab"][data-value^="5"][data-state="active"] {
+  color: rgb(185, 28, 28) !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+.dark [data-api-content] [role="tab"][data-value^="2"] { color: rgb(74, 222, 128) !important; }
+.dark [data-api-content] [role="tab"][data-value^="4"] { color: rgb(251, 146, 60) !important; }
+.dark [data-api-content] [role="tab"][data-value^="5"] { color: rgb(248, 113, 113) !important; }
+.dark [data-api-content] [role="tab"][data-value^="2"][data-state="active"] {
+  color: rgb(74, 222, 128) !important; background: rgba(74, 222, 128, 0.08) !important;
+}
+.dark [data-api-content] [role="tab"][data-value^="4"][data-state="active"] {
+  color: rgb(251, 146, 60) !important; background: rgba(251, 146, 60, 0.08) !important;
+}
+.dark [data-api-content] [role="tab"][data-value^="5"][data-state="active"] {
+  color: rgb(248, 113, 113) !important; background: rgba(248, 113, 113, 0.08) !important;
+}
+
+/* ============================================
+   CODE SAMPLES SIDEBAR STYLES
+   ============================================ */
+
+/* Remove ALL external padding/margin from fumadocs TOC container */
+[data-toc-container],
+aside[data-toc],
+.toc-container {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove external spacing around the sidebar wrapper in DocsPage layout */
+[data-docs-page] > div > aside,
+[data-docs-body] + aside {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Ensure sidebar has no extra left/top/bottom margin/padding */
+[data-code-samples-sidebar] {
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Thin scrollbar with better visibility and right padding to maintain spacing */
+[data-code-samples-sidebar] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-code-samples-sidebar] ::-webkit-scrollbar-track {
+  background: transparent;
+  margin-right: 4px;
+}
+
+[data-code-samples-sidebar] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  border-right: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+[data-code-samples-sidebar] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-right: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark [data-code-samples-sidebar] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-right: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark [data-code-samples-sidebar] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-right: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Add padding to scrollable containers to maintain right-side spacing */
+[data-code-samples-sidebar] .code-samples-scroll {
+  padding-right: 12px;
+}
+
+/* Tab strip — underline-style active tab */
+[data-code-samples-sidebar] [role="tablist"] {
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.dark [data-code-samples-sidebar] [role="tablist"] {
+  border-bottom-color: #262626;
+}
+
+[data-code-samples-sidebar] [role="tab"] {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0;
+  color: #737373;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent !important;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+[data-code-samples-sidebar] [role="tab"]:hover {
+  color: #171717;
+  background: transparent !important;
+}
+
+.dark [data-code-samples-sidebar] [role="tab"]:hover {
+  color: #e5e5e5;
+}
+
+[data-code-samples-sidebar] [role="tab"][data-state="active"] {
+  color: #244cd2 !important;
+  border-bottom-color: #244cd2 !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.dark [data-code-samples-sidebar] [role="tab"][data-state="active"] {
+  color: #4d7ce8 !important;
+  border-bottom-color: #4d7ce8 !important;
+}
+
+/* Status code tabs — color-coded */
+[data-code-samples-sidebar] [role="tab"][data-value^="2"] { color: #15803d !important; }
+[data-code-samples-sidebar] [role="tab"][data-value^="4"] { color: #a16207 !important; }
+[data-code-samples-sidebar] [role="tab"][data-value^="5"] { color: #b91c1c !important; }
+[data-code-samples-sidebar] [role="tab"][data-value^="2"][data-state="active"] {
+  color: #166534 !important; border-bottom-color: #16a34a !important;
+}
+[data-code-samples-sidebar] [role="tab"][data-value^="4"][data-state="active"] {
+  color: #854d0e !important; border-bottom-color: #ca8a04 !important;
+}
+[data-code-samples-sidebar] [role="tab"][data-value^="5"][data-state="active"] {
+  color: #9b1c1c !important; border-bottom-color: #dc2626 !important;
+}
+
+/* Code block improvements */
+[data-code-samples-sidebar] pre {
+  margin: 0 !important;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  padding: 1rem !important;
+}
+
+[data-code-samples-sidebar] code {
+  font-family: 'Monaco', 'Menlo', 'Consolas', 'Ubuntu Mono', monospace;
+}
